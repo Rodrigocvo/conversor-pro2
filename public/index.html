@@ -1,0 +1,149 @@
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>CONVERSOR PRO</title>
+  <meta name="theme-color" content="#0B0C0E"/>
+  <link rel="icon" href="./icon.png"/>
+  <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body class="theme-dark">
+  <header class="topbar">
+    <button id="menuBtn" aria-label="menu" class="icon-btn">☰</button>
+    <h1>CONVERSOR <b>PRO</b></h1>
+    <button id="editBtn" aria-label="edit" class="icon-btn">✎</button>
+  </header>
+
+  <div class="updated" id="updatedTxt">—</div>
+
+  <!-- ABAS -->
+  <nav class="tabs">
+    <button id="tabConv" class="active">Conversor</button>
+    <button id="tabCalc">Calculadora</button>
+  </nav>
+
+  <!-- ===== CONVERSOR ===== -->
+  <main id="convSection">
+    <!-- Linha base -->
+    <section class="card base">
+      <div class="chip">
+        <img class="flag" src="https://flagcdn.com/w40/br.png" alt="BR"/>
+        <select id="baseCode" aria-label="Moeda base">
+          <option value="BRL" selected>BRL</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="BTC">BTC</option>
+          <option value="ETH">ETH</option>
+          <option value="SOL">SOL</option>
+          <option value="MATIC">MATIC</option>
+          <option value="BNB">BNB</option>
+        </select>
+      </div>
+      <input id="baseAmount" type="text" inputmode="decimal" value="1"/>
+    </section>
+
+    <!-- Lista de moedas (clicável: promove moeda a base) -->
+    <section id="targets" class="list">
+      <div class="row" data-code="USD">
+        <div class="chip"><img class="flag" src="https://flagcdn.com/w40/us.png" alt="US"/><span>USD</span></div>
+        <div class="value" id="val-USD">—</div>
+      </div>
+      <div class="row" data-code="EUR">
+        <div class="chip"><img class="flag" src="https://flagcdn.com/w40/eu.png" alt="EU"/><span>EUR</span></div>
+        <div class="value" id="val-EUR">—</div>
+      </div>
+      <div class="row" data-code="BTC">
+        <div class="chip"><img class="crypto" src="https://cryptologos.cc/logos/bitcoin-btc-logo.png?v=032" alt="BTC"/><span>BTC</span></div>
+        <div class="value" id="val-BTC">—</div>
+      </div>
+      <div class="row" data-code="ETH">
+        <div class="chip"><img class="crypto" src="https://cryptologos.cc/logos/ethereum-eth-logo.png?v=032" alt="ETH"/><span>ETH</span></div>
+        <div class="value" id="val-ETH">—</div>
+      </div>
+      <div class="row" data-code="SOL">
+        <div class="chip"><img class="crypto" src="https://cryptologos.cc/logos/solana-sol-logo.png?v=032" alt="SOL"/><span>SOL</span></div>
+        <div class="value" id="val-SOL">—</div>
+      </div>
+      <div class="row" data-code="MATIC">
+        <div class="chip"><img class="crypto" src="https://cryptologos.cc/logos/polygon-matic-logo.png?v=032" alt="MATIC"/><span>MATIC</span></div>
+        <div class="value" id="val-MATIC">—</div>
+      </div>
+      <div class="row" data-code="BNB">
+        <div class="chip"><img class="crypto" src="https://cryptologos.cc/logos/binance-coin-bnb-logo.png?v=032" alt="BNB"/><span>BNB</span></div>
+        <div class="value" id="val-BNB">—</div>
+      </div>
+    </section>
+
+    <!-- Calculadora embutida no Conversor (atalhos) -->
+    <section class="keypad">
+      <button data-k="C" class="c">C</button>
+      <button data-k="7">7</button>
+      <button data-k="8">8</button>
+      <button data-k="9">9</button>
+
+      <button data-k="R">↺</button>
+      <button data-k="4">4</button>
+      <button data-k="5">5</button>
+      <button data-k="6">6</button>
+
+      <button data-k="OP">+ − × ÷</button>
+      <button data-k="1">1</button>
+      <button data-k="2">2</button>
+      <button data-k="3">3</button>
+
+      <button data-k="0" class="wide">0</button>
+      <button data-k=",">,</button>
+      <button data-k="B">←</button>
+    </section>
+  </main>
+
+  <!-- ===== CALCULADORA (ABA 2) ===== -->
+  <main id="calcSection" class="hidden">
+    <section class="calc-card">
+      <div class="calc-display">
+        <div id="calcExpr" class="expr">0</div>
+        <div id="calcResult" class="res">= 0</div>
+      </div>
+      <div class="calc-grid">
+        <button data-c="C" class="c">C</button>
+        <button data-c="7">7</button>
+        <button data-c="8">8</button>
+        <button data-c="9">9</button>
+
+        <button data-c="/">÷</button>
+        <button data-c="4">4</button>
+        <button data-c="5">5</button>
+        <button data-c="6">6</button>
+
+        <button data-c="*">×</button>
+        <button data-c="1">1</button>
+        <button data-c="2">2</button>
+        <button data-c="3">3</button>
+
+        <button data-c="0" class="wide">0</button>
+        <button data-c=",">,</button>
+        <button data-c="<-">←</button>
+
+        <button data-c="-">−</button>
+        <button data-c="+" class="wide">+</button>
+        <button id="applyAdd" class="apply">Aplicar soma (+)</button>
+        <button id="applySet" class="apply">Aplicar (=)</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Drawer / Menu lateral -->
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <h3>Aparência</h3>
+    <label><input type="radio" name="theme" value="dark" checked> Tema escuro</label>
+    <label><input type="radio" name="theme" value="light"> Tema claro</label>
+    <hr>
+    <h3>Informações</h3>
+    <p class="note">Fiat: ExchangeRate‑API (Open).<br>Cripto: Binance ticker.</p>
+  </aside>
+
+  <script src="./app.js"></script>
+</body>
+</html>
